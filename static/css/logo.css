@@ -1,0 +1,70 @@
+/* ThaiAMB Logo CSS */
+.navbar-logo {
+    transition: all 0.3s ease;
+    filter: drop-shadow(0 0 10px rgba(0, 123, 255, 0.6));
+}
+
+.navbar-logo:hover {
+    transform: scale(1.05);
+    filter: drop-shadow(0 0 15px rgba(0, 123, 255, 0.8));
+}
+
+.hero-logo {
+    transition: all 0.3s ease;
+    filter: drop-shadow(0 0 20px rgba(0, 123, 255, 0.7));
+    animation: logoGlow 3s ease-in-out infinite;
+}
+
+.hero-logo:hover {
+    transform: scale(1.02);
+    filter: drop-shadow(0 0 25px rgba(0, 123, 255, 0.9));
+}
+
+.footer-logo {
+    transition: all 0.3s ease;
+    filter: drop-shadow(0 0 8px rgba(0, 123, 255, 0.5));
+}
+
+.footer-logo:hover {
+    transform: scale(1.05);
+    filter: drop-shadow(0 0 12px rgba(0, 123, 255, 0.7));
+}
+
+/* Responsive Logo */
+@media (max-width: 768px) {
+    .navbar-logo {
+        height: 35px !important;
+    }
+    
+    .hero-logo {
+        max-width: 250px !important;
+    }
+    
+    .footer-logo {
+        max-width: 120px !important;
+    }
+}
+
+@media (max-width: 576px) {
+    .navbar-logo {
+        height: 30px !important;
+    }
+    
+    .hero-logo {
+        max-width: 200px !important;
+    }
+    
+    .footer-logo {
+        max-width: 100px !important;
+    }
+}
+
+/* Logo Animation */
+@keyframes logoGlow {
+    0%, 100% {
+        filter: drop-shadow(0 0 20px rgba(0, 123, 255, 0.7));
+    }
+    50% {
+        filter: drop-shadow(0 0 30px rgba(0, 123, 255, 0.9));
+    }
+}

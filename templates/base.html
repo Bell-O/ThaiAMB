@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Thai Ambassadors — ศูนย์กลางกิจกรรม & ข่าวสารชุมชน{% endblock %}</title>
+    
+    <!-- Favicon and Touch Icons -->
+    <link rel="icon" type="image/png" sizes="32x32" href="{{ url_for('static', filename='favicon/favicon-32x32.png') }}">
+    <link rel="icon" type="image/png" sizes="16x16" href="{{ url_for('static', filename='favicon/favicon-16x16.png') }}">
+    <link rel="icon" type="image/png" sizes="48x48" href="{{ url_for('static', filename='favicon/favicon-48x48.png') }}">
+    
+    <!-- Apple Touch Icons -->
+    <link rel="apple-touch-icon" sizes="180x180" href="{{ url_for('static', filename='favicon/apple-touch-icon-180x180.png') }}">
+    
+    <!-- Android Chrome Icons -->
+    <link rel="icon" type="image/png" sizes="192x192" href="{{ url_for('static', filename='favicon/android-chrome-192x192.png') }}">
+    <link rel="icon" type="image/png" sizes="512x512" href="{{ url_for('static', filename='favicon/android-chrome-512x512.png') }}">
+    
+    <!-- Web App Manifest -->
+    <link rel="manifest" href="{{ url_for('static', filename='site.webmanifest') }}">
+    
+    <!-- Theme Color -->
+    <meta name="theme-color" content="#0066cc">
+    <meta name="msapplication-TileColor" content="#0066cc">
+    <meta name="msapplication-TileImage" content="{{ url_for('static', filename='favicon/android-chrome-192x192.png') }}">
+    
+    <!-- PWA Meta Tags -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="ThaiAMB">
+    <meta name="application-name" content="ThaiAMB">
+    <meta name="mobile-web-app-capable" content="yes">
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}?v={{ cache_busting('css/main.css').split('=')[1] if '=' in cache_busting('css/main.css') else '1' }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/logo.css') }}?v={{ cache_busting('css/logo.css').split('=')[1] if '=' in cache_busting('css/logo.css') else '1' }}">
+    
+    {% block head %}{% endblock %}
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="{{ url_for('index') }}">
+                <img src="{{ url_for('static', filename='images/ไทยAMB.png') }}" alt="ThaiAMB Logo" class="navbar-logo" style="height: 40px; width: auto;">
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('index') }}">หน้าแรก</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('about') }}">เกี่ยวกับเรา</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('team') }}">ทีมของเรา</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('news') }}">ข่าว & กิจกรรม</a>
+                    </li>
+                                                <li class="nav-item">
+                                <a class="nav-link" href="{{ url_for('contact') }}">ติดต่อ</a>
+                            </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <h5><a href="{{ url_for('index') }}">
+                        <img src="{{ url_for('static', filename='images/ไทยAMB.png') }}" alt="ThaiAMB Logo" class="footer-logo" style="max-width: 150px; height: auto;">
+                    </a></h5>
+                    <p>ทูตไทยใน Hotel Hideaway เพื่อสร้างประสบการณ์การเล่นเกมที่ดีที่สุด</p>
+                </div>
+                <div class="col-lg-4 mb-4">
+                    <h5>ลิงก์ด่วน</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="{{ url_for('about') }}">เกี่ยวกับเรา</a></li>
+                        <li><a href="{{ url_for('team') }}">ทีมของเรา</a></li>
+                                                        <li><a href="{{ url_for('news') }}">ข่าว & กิจกรรม</a></li>
+                                <li><a href="{{ url_for('contact') }}">ติดต่อ</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4 mb-4">
+                    <h5>ติดตามเรา</h5>
+                    <div class="social-links">
+                        <a href="https://discord.gg/eEybV9ksBf" class="me-3"><i class="fab fa-discord"></i></a>
+                        <a href="https://www.facebook.com/profile.php?id=100090158242868" class="me-3"><i class="fab fa-facebook"></i></a>
+                        <a href="https://www.instagram.com/2tb_hotel/" class="me-3"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+            <hr class="my-4">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <p class="mb-0">&copy; 2025 Thai Ambassadors Community. แฟนไซต์ที่ดูแลโดยชุมชนผู้เล่นไทย</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <p class="mb-0">ไม่ใช่เว็บไซต์อย่างเป็นทางการของ Hotel Hideaway</p>
+                </div>
+            </div>
+            
+            <!-- MeeMeaw Development Credit -->
+            <div class="row mt-3">
+                <div class="col-12 text-center">
+                    <div class="meemeaw-credit">
+                        <p class="mb-2">
+                            <small class="text-muted">
+                                พัฒนาโดย 
+                                <a href="https://meemeaw.github.io/MeeMeaw/" target="_blank" rel="noopener noreferrer" class="meemeaw-link">
+                                    <img src="https://meemeaw.github.io/MeeMeaw/logo.png" alt="MeeMeaw Logo" class="meemeaw-logo" style="height: 20px; width: auto; vertical-align: middle; margin: 0 5px;">
+                                    MeeMeaw
+                                </a>
+                                - บริการออกแบบเว็บไซต์แบบพร้อมใช้
+                            </small>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- AOS Animation -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <!-- Custom JS -->
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 800,
+            easing: 'ease-in-out',
+            once: true
+        });
+    </script>
+    
+    {% block scripts %}{% endblock %}
+</body>
+</html>
+
+

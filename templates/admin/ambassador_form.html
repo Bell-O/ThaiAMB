@@ -1,0 +1,195 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ title }} - Admin{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="row">
+        <!-- Sidebar -->
+        <div class="col-md-3 col-lg-2 d-md-block admin-sidebar collapse">
+            <div class="position-sticky pt-3">
+                <ul class="nav flex-column">
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('admin_dashboard') }}">
+                            <i class="fas fa-tachometer-alt me-2"></i>Dashboard
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('admin_posts') }}">
+                            <i class="fas fa-newspaper me-2"></i>Posts
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('admin_events') }}">
+                            <i class="fas fa-calendar me-2"></i>Events
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="{{ url_for('admin_ambassadors') }}">
+                            <i class="fas fa-users me-2"></i>Ambassadors
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('admin_messages') }}">
+                            <i class="fas fa-envelope me-2"></i>Messages
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('admin_logout') }}">
+                            <i class="fas fa-sign-out-alt me-2"></i>Logout
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Main content -->
+        <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4 admin-content">
+            <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+                <h1 class="h2">{{ title }}</h1>
+                <a href="{{ url_for('admin_ambassadors') }}" class="btn btn-secondary">
+                    <i class="fas fa-arrow-left me-2"></i>Back to Ambassadors
+                </a>
+            </div>
+
+            <div class="row">
+                <div class="col-lg-8">
+                    <div class="admin-form">
+                        <form method="POST" enctype="multipart/form-data">
+                            {{ form.hidden_tag() }}
+                            
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="{{ form.ign.id }}" class="form-label">In-Game Name *</label>
+                                    {{ form.ign(class="form-control", placeholder="Enter IGN") }}
+                                    {% if form.ign.errors %}
+                                        <div class="text-danger">
+                                            {% for error in form.ign.errors %}
+                                                <small>{{ error }}</small>
+                                            {% endfor %}
+                                        </div>
+                                    {% endif %}
+                                </div>
+                                
+                                <div class="col-md-6 mb-3">
+                                    <label for="{{ form.real_name.id }}" class="form-label">Real Name</label>
+                                    {{ form.real_name(class="form-control", placeholder="Enter real name") }}
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="{{ form.server.id }}" class="form-label">Server *</label>
+                                    {{ form.server(class="form-control") }}
+                                    {% if form.server.errors %}
+                                        <div class="text-danger">
+                                            {% for error in form.server.errors %}
+                                                <small>{{ error }}</small>
+                                            {% endfor %}
+                                        </div>
+                                    {% endif %}
+                                </div>
+                                
+                                <div class="col-md-6 mb-3">
+                                    <label for="{{ form.country.id }}" class="form-label">Country</label>
+                                    {{ form.country(class="form-control", placeholder="Enter country") }}
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="{{ form.team.id }}" class="form-label">Team</label>
+                                    {{ form.team(class="form-control", placeholder="Enter team name") }}
+                                </div>
+                                
+                                <div class="col-md-6 mb-3">
+                                    <label for="{{ form.is_active.id }}" class="form-label">Status</label>
+                                    <div class="form-check form-switch">
+                                        {{ form.is_active(class="form-check-input") }}
+                                        <label class="form-check-label" for="{{ form.is_active.id }}">
+                                            Active Ambassador
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="{{ form.bio.id }}" class="form-label">Bio</label>
+                                {{ form.bio(class="form-control", rows="4", placeholder="Tell us about yourself...") }}
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="{{ form.specialties.id }}" class="form-label">Specialties</label>
+                                {{ form.specialties(class="form-control", rows="3", placeholder="What are you known for? (e.g., Fashion, Events, Community)") }}
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="{{ form.discord_username.id }}" class="form-label">Discord Username</label>
+                                    {{ form.discord_username(class="form-control", placeholder="username#1234") }}
+                                </div>
+                                
+                                <div class="col-md-6 mb-3">
+                                    <label for="{{ form.instagram_handle.id }}" class="form-label">Instagram Handle</label>
+                                    {{ form.instagram_handle(class="form-control", placeholder="@username") }}
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="{{ form.profile_image.id }}" class="form-label">Profile Image</label>
+                                {{ form.profile_image(class="form-control") }}
+                                {% if ambassador and ambassador.profile_image %}
+                                    <div class="mt-2">
+                                        <small class="text-muted">Current: {{ ambassador.profile_image }}</small>
+                                    </div>
+                                {% endif %}
+                            </div>
+
+                            <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                                <a href="{{ url_for('admin_ambassadors') }}" class="btn btn-secondary me-md-2">Cancel</a>
+                                {{ form.submit(class="btn btn-primary") }}
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="col-lg-4">
+                    <div class="admin-card">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5 class="card-title mb-0">
+                                    <i class="fas fa-info-circle me-2"></i>Form Guidelines
+                                </h5>
+                            </div>
+                            <div class="card-body">
+                                <ul class="list-unstyled mb-0">
+                                    <li class="mb-2">
+                                        <i class="fas fa-asterisk text-danger me-2"></i>
+                                        <strong>In-Game Name</strong> is required
+                                    </li>
+                                    <li class="mb-2">
+                                        <i class="fas fa-asterisk text-danger me-2"></i>
+                                        <strong>Server</strong> is required
+                                    </li>
+                                    <li class="mb-2">
+                                        <i class="fas fa-info text-info me-2"></i>
+                                        <strong>Bio</strong> helps introduce the ambassador
+                                    </li>
+                                    <li class="mb-2">
+                                        <i class="fas fa-info text-info me-2"></i>
+                                        <strong>Specialties</strong> highlight key skills
+                                    </li>
+                                    <li class="mb-2">
+                                        <i class="fas fa-link text-success me-2"></i>
+                                        Social media links are optional
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+{% endblock %}

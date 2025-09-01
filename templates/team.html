@@ -1,0 +1,665 @@
+{% extends 'base.html' %}
+
+{% block title %}ทีมทูตไทย{% endblock %}
+
+{% block head %}
+<meta name="description" content="รายชื่อทีมทูตไทยและผู้ช่วยชุมชน (ถ้ามี) พร้อมช่องทางติดต่อกิจกรรม">
+{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+<section class="page-header">
+    <div class="container">
+        <div class="row">
+            <div class="col-12 text-center">
+                <h1 class="page-title" data-aos="fade-up">ทีมทูตไทย</h1>
+                <p class="page-subtitle" data-aos="fade-up" data-aos-delay="100">ทำความรู้จักกับสมาชิกทีมทูตไทย</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Main Ambassador Section -->
+<section class="container py-5">
+    <div class="section-header" data-aos="fade-up">
+        <h2 class="section-title">Thai Ambassadors</h2>
+        <p>ทีมทูตไทยที่ดูแลชุมชนและกิจกรรม</p>
+    </div>
+    
+    <div class="row">
+        <!-- 2TB - Thai Ambassador -->
+        <div class="col-lg-6 col-md-8 mx-auto mb-5" data-aos="fade-up">
+            <div class="ambassador-main-card">
+                <div class="ambassador-avatar-wrapper">
+                    <div class="ambassador-avatar">
+                        <i class="fas fa-crown fa-3x text-warning"></i>
+                    </div>
+                    <div class="ambassador-badge">
+                        <span>Thai Ambassador</span>
+                    </div>
+                </div>
+                <div class="ambassador-info">
+                    <div class="ambassador-role">
+                        <span class="role-badge">Thai Ambassador</span>
+                    </div>
+                    <div class="ambassador-focus">
+                        <h5>โฟกัส:</h5>
+                        <ul>
+                            <li>กิจกรรมชุมชน</li>
+                            <li>โหวต/แฟชั่นโชว์</li>
+                            <li>ประสานงาน</li>
+                        </ul>
+                    </div>
+                    <div class="ambassador-channels">
+                        <h5>ช่องทางหลัก:</h5>
+                        <div class="channel-links">
+                            <a href="#" class="channel-link discord">
+                                <i class="fab fa-discord"></i>
+                                <span>Discord (ลิงก์เชิญ)</span>
+                            </a>
+                            <a href="{{ url_for('news') }}" class="channel-link website">
+                                <i class="fas fa-globe"></i>
+                                <span>โพสต์ข่าวหน้าเว็บนี้</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Community Helpers Section -->
+<section class="bg-light py-5">
+    <div class="container">
+        <div class="section-header" data-aos="fade-up">
+            <h2 class="section-title">ทีมผู้ช่วยชุมชน</h2>
+            <p>เรากำลังเปิดรับ "ผู้ช่วยกิจกรรมชุมชน" แบบอาสา เพื่อช่วยจัด/โปรโมตกิจกรรมไทย</p>
+        </div>
+        
+        <div class="row">
+            <div class="col-lg-8 mx-auto" data-aos="fade-up">
+                <div class="helper-info-card">
+                    <div class="helper-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <div class="helper-content">
+                        <h4>สมัครเป็นผู้ช่วยชุมชน</h4>
+                        <p>หากคุณสนใจช่วยงานชุมชนและมีเวลาว่าง เรายินดีต้อนรับคุณเข้าร่วมทีมผู้ช่วย</p>
+                        <div class="helper-requirements">
+                            <h5>คุณสมบัติที่ต้องการ:</h5>
+                            <ul>
+                                <li>เป็นผู้เล่น Hotel Hideaway</li>
+                                <li>มีเวลาว่างในการช่วยจัดกิจกรรม</li>
+                                <li>มีความรับผิดชอบและเป็นมิตร</li>
+                                <li>เคารพกฎของเกมและชุมชน</li>
+                            </ul>
+                        </div>
+                        <div class="helper-note">
+                            <i class="fas fa-info-circle text-info"></i>
+                            <span>หมายเหตุ: ไม่ใช่ตำแหน่งทางการของเกม</span>
+                        </div>
+                        <a href="{{ url_for('contact') }}" class="btn btn-primary btn-lg">
+                            <i class="fas fa-user-plus me-2"></i>สมัครเป็นผู้ช่วย
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Team Members Grid (if any) -->
+{% if ambassadors %}
+<section class="container py-5">
+    <div class="section-header" data-aos="fade-up">
+        <h2 class="section-title">สมาชิกทีมทั้งหมด</h2>
+        <p>รายชื่อสมาชิกทีมทูตไทยทั้งหมด</p>
+    </div>
+    
+    <div class="row">
+        {% for ambassador in ambassadors %}
+        <div class="col-lg-3 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="{{ loop.index * 100 }}">
+            <div class="team-member-card">
+                <div class="member-avatar-wrapper">
+                    {% if ambassador.profile_image %}
+                    <img src="{{ ambassador.profile_image }}" class="member-avatar" alt="{{ ambassador.ign }}">
+                    {% else %}
+                    <div class="member-avatar bg-gradient-primary d-flex align-items-center justify-content-center">
+                        <i class="fas fa-user fa-2x text-white"></i>
+                    </div>
+                    {% endif %}
+                    <div class="member-status">
+                        <i class="fas fa-circle text-success"></i>
+                    </div>
+                </div>
+                <div class="member-info">
+                    <h6 class="member-ign">{{ ambassador.ign }}</h6>
+                    <span class="member-server">{{ ambassador.server }}</span>
+                    {% if ambassador.country %}
+                    <p class="member-country">{{ ambassador.country }}</p>
+                    {% endif %}
+                    {% if ambassador.specialties %}
+                    <div class="member-specialties">
+                        <span class="specialty-tag">{{ ambassador.specialties[:30] }}{% if ambassador.specialties|length > 30 %}...{% endif %}</span>
+                    </div>
+                    {% endif %}
+                    <div class="member-social">
+                        {% if ambassador.discord_username %}
+                        <a href="#" class="social-link discord" title="Discord">
+                            <i class="fab fa-discord"></i>
+                        </a>
+                        {% endif %}
+                        {% if ambassador.instagram_handle %}
+                        <a href="#" class="social-link instagram" title="Instagram">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+{% endif %}
+
+<!-- Contact Team Section -->
+<section class="container py-5">
+    <div class="row">
+        <div class="col-lg-8 mx-auto text-center" data-aos="fade-up">
+            <div class="contact-team-content">
+                <h2 class="contact-title">ติดต่อทีมทูตไทย</h2>
+                <p class="contact-description">มีคำถามหรือต้องการความช่วยเหลือ? ติดต่อเราได้ที่ช่องทางต่าง ๆ</p>
+                <div class="contact-methods">
+                    <div class="contact-method">
+                        <i class="fab fa-discord fa-2x text-primary"></i>
+                        <h5>Discord</h5>
+                        <p>เข้าร่วมเซิร์ฟเวอร์ Discord ชุมชนไทย</p>
+                        <a href="#" class="btn btn-primary">
+                            <i class="fab fa-discord me-2"></i>เข้าร่วม Discord
+                        </a>
+                    </div>
+                    <div class="contact-method">
+                        <i class="fas fa-envelope fa-2x text-primary"></i>
+                        <h5>ติดต่อเรา</h5>
+                        <p>ส่งข้อความผ่านแบบฟอร์มติดต่อ</p>
+                        <a href="{{ url_for('contact') }}" class="btn btn-outline-primary">
+                            <i class="fas fa-envelope me-2"></i>ส่งข้อความ
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<style>
+/* Page Header */
+.page-header {
+    background: linear-gradient(135deg, #0f0f23 0%, #1a1a2e 50%, #16213e 100%);
+    padding: 6rem 0 4rem;
+    color: white;
+    position: relative;
+    overflow: hidden;
+}
+
+.page-header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="rgba(255,255,255,0.1)"/><circle cx="75" cy="75" r="1" fill="rgba(255,255,255,0.1)"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+    opacity: 0.3;
+}
+
+.page-title {
+    font-size: 3.5rem;
+    font-weight: 800;
+    margin-bottom: 1rem;
+    position: relative;
+    z-index: 2;
+}
+
+.page-subtitle {
+    font-size: 1.25rem;
+    opacity: 0.9;
+    position: relative;
+    z-index: 2;
+}
+
+/* Section Titles */
+.section-title {
+    color: #1f2937;
+    margin-bottom: 2rem;
+    position: relative;
+    display: inline-block;
+}
+
+.section-title::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 4px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 2px;
+}
+
+/* Main Ambassador Card */
+.ambassador-main-card {
+    background: white;
+    border-radius: 2rem;
+    padding: 3rem;
+    text-align: center;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+    border: 1px solid #e5e7eb;
+    position: relative;
+    overflow: hidden;
+}
+
+.ambassador-main-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 6px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.ambassador-avatar-wrapper {
+    position: relative;
+    margin-bottom: 2rem;
+}
+
+.ambassador-avatar {
+    width: 150px;
+    height: 150px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 50%;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+    position: relative;
+}
+
+.ambassador-avatar::after {
+    content: '';
+    position: absolute;
+    top: -6px;
+    left: -6px;
+    right: -6px;
+    bottom: -6px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    z-index: -1;
+    opacity: 0.3;
+}
+
+.ambassador-badge {
+    position: absolute;
+    top: 0;
+    right: 50%;
+    transform: translateX(50%);
+    background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 1rem;
+    font-weight: 600;
+    font-size: 0.875rem;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.ambassador-name {
+    color: #1f2937;
+    margin-bottom: 1rem;
+    font-weight: 700;
+}
+
+.role-badge {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 1rem;
+    font-weight: 600;
+    font-size: 0.875rem;
+    display: inline-block;
+    margin-bottom: 2rem;
+}
+
+.ambassador-focus,
+.ambassador-channels {
+    text-align: left;
+    margin-bottom: 2rem;
+}
+
+.ambassador-focus h5,
+.ambassador-channels h5 {
+    color: #374151;
+    margin-bottom: 1rem;
+    font-weight: 600;
+}
+
+.ambassador-focus ul {
+    list-style: none;
+    padding: 0;
+}
+
+.ambassador-focus li {
+    padding: 0.5rem 0;
+    color: #6b7280;
+    position: relative;
+    padding-left: 1.5rem;
+}
+
+.ambassador-focus li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    color: #10b981;
+    font-weight: bold;
+}
+
+.channel-links {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.channel-link {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1rem;
+    background: #f9fafb;
+    border-radius: 0.75rem;
+    text-decoration: none;
+    color: #374151;
+    transition: all 0.3s ease;
+    border: 1px solid #e5e7eb;
+}
+
+.channel-link:hover {
+    background: #6366f1;
+    color: white;
+    transform: translateX(5px);
+}
+
+.channel-link.discord:hover {
+    background: #5865f2;
+}
+
+/* Helper Info Card */
+.helper-info-card {
+    background: white;
+    border-radius: 1.5rem;
+    padding: 3rem;
+    text-align: center;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    border: 1px solid #e5e7eb;
+}
+
+.helper-icon {
+    width: 100px;
+    height: 100px;
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 2rem;
+    font-size: 2.5rem;
+    color: white;
+}
+
+.helper-content h4 {
+    color: #1f2937;
+    margin-bottom: 1rem;
+}
+
+.helper-requirements {
+    text-align: left;
+    margin: 2rem 0;
+    background: #f9fafb;
+    padding: 1.5rem;
+    border-radius: 1rem;
+}
+
+.helper-requirements h5 {
+    color: #374151;
+    margin-bottom: 1rem;
+}
+
+.helper-requirements ul {
+    list-style: none;
+    padding: 0;
+}
+
+.helper-requirements li {
+    padding: 0.5rem 0;
+    color: #6b7280;
+    position: relative;
+    padding-left: 1.5rem;
+}
+
+.helper-requirements li::before {
+    content: '•';
+    position: absolute;
+    left: 0;
+    color: #10b981;
+    font-weight: bold;
+}
+
+.helper-note {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    background: #eff6ff;
+    padding: 1rem;
+    border-radius: 0.5rem;
+    margin: 1.5rem 0;
+    color: #1e40af;
+}
+
+/* Team Member Cards */
+.team-member-card {
+    background: white;
+    border-radius: 1rem;
+    padding: 2rem;
+    text-align: center;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    height: 100%;
+    border: 1px solid #e5e7eb;
+}
+
+.team-member-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+}
+
+.member-avatar-wrapper {
+    position: relative;
+    margin-bottom: 1.5rem;
+}
+
+.member-avatar {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    color: white;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+
+.member-status {
+    position: absolute;
+    top: 0;
+    right: 50%;
+    transform: translateX(50%);
+    background: white;
+    border-radius: 50%;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.member-ign {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #1f2937;
+    margin-bottom: 0.5rem;
+}
+
+.member-server {
+    background: #f3f4f6;
+    color: #374151;
+    padding: 0.25rem 0.75rem;
+    border-radius: 0.5rem;
+    font-size: 0.8rem;
+    display: inline-block;
+    margin-bottom: 1rem;
+    font-weight: 500;
+}
+
+.member-country {
+    color: #6b7280;
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+}
+
+.member-specialties {
+    margin-bottom: 1rem;
+}
+
+.specialty-tag {
+    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+    color: white;
+    padding: 0.25rem 0.75rem;
+    border-radius: 0.5rem;
+    font-size: 0.75rem;
+    display: inline-block;
+    font-weight: 500;
+}
+
+.member-social {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.social-link {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    color: white;
+    transition: all 0.3s ease;
+}
+
+.social-link.discord {
+    background: #5865f2;
+}
+
+.social-link.instagram {
+    background: #e4405f;
+}
+
+.social-link:hover {
+    transform: scale(1.1);
+    color: white;
+}
+
+/* Contact Team Section */
+.contact-team-content {
+    padding: 3rem 2rem;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 1.5rem;
+    color: white;
+}
+
+.contact-title {
+    color: white;
+    margin-bottom: 1rem;
+}
+
+.contact-description {
+    color: rgba(255, 255, 255, 0.9);
+    margin-bottom: 2rem;
+}
+
+.contact-methods {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+}
+
+.contact-method {
+    text-align: center;
+    padding: 2rem;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 1rem;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.contact-method i {
+    margin-bottom: 1rem;
+}
+
+.contact-method h5 {
+    color: white;
+    margin-bottom: 1rem;
+}
+
+.contact-method p {
+    color: rgba(255, 255, 255, 0.8);
+    margin-bottom: 1.5rem;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .page-title {
+        font-size: 2.5rem;
+    }
+    
+    .ambassador-main-card {
+        padding: 2rem;
+    }
+    
+    .ambassador-avatar {
+        width: 120px;
+        height: 120px;
+    }
+    
+    .channel-links {
+        gap: 0.75rem;
+    }
+    
+    .contact-methods {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+{% endblock %}

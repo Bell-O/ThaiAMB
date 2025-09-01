@@ -1,0 +1,80 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ post.title }} - ThaiAMB{% endblock %}
+
+{% block content %}
+<!-- Post Detail Section -->
+<section class="post-detail py-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 mx-auto">
+                <div class="post-detail-card">
+                    <div class="post-header">
+                        <div class="post-meta">
+                            <span class="post-date">
+                                <i class="fas fa-calendar me-1"></i>
+                                {{ post.date_created.strftime('%d %B %Y') if post.date_created else 'ไม่ระบุวันที่' }}
+                            </span>
+                            <span class="post-type badge bg-primary">{{ post.post_type|title }}</span>
+                        </div>
+                        <h1 class="post-title">{{ post.title }}</h1>
+                    </div>
+                    
+                    <div class="post-content">
+                        {{ post.content|safe }}
+                    </div>
+                    
+                    <div class="post-footer">
+                        <div class="post-actions">
+                            <a href="{{ url_for('news') }}" class="btn btn-outline-primary">
+                                <i class="fas fa-arrow-left me-2"></i>กลับไปหน้าข่าว
+                            </a>
+                            <button class="btn btn-outline-secondary" onclick="sharePost()">
+                                <i class="fas fa-share me-2"></i>แชร์
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Related Posts Section -->
+<section class="related-posts py-5 bg-light">
+    <div class="container">
+        <h3 class="section-title text-center mb-5">ข่าวสารที่เกี่ยวข้อง</h3>
+        <div class="row">
+            <!-- This would be populated with related posts -->
+            <div class="col-md-4 mb-4">
+                <div class="related-post-card">
+                    <div class="related-post-content">
+                        <h5>ข่าวสารอื่นๆ</h5>
+                        <p>ข่าวสารและกิจกรรมที่น่าสนใจอื่นๆ</p>
+                        <a href="{{ url_for('news') }}" class="btn btn-primary btn-sm">ดูทั้งหมด</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+function sharePost() {
+    if (navigator.share) {
+        navigator.share({
+            title: '{{ post.title }}',
+            text: '{{ post.content[:100] }}...',
+            url: window.location.href
+        });
+    } else {
+        // Fallback: copy to clipboard
+        navigator.clipboard.writeText(window.location.href).then(function() {
+            alert('ลิงก์ถูกคัดลอกแล้ว!');
+        });
+    }
+}
+</script>
+{% endblock %}

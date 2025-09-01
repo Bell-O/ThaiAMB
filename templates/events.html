@@ -1,0 +1,485 @@
+{% extends "base.html" %}
+
+{% block title %}กิจกรรมทั้งหมด — ThaiAMB{% endblock %}
+
+{% block head %}
+<style>
+    .event-card {
+        border: none;
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow-md);
+        transition: var(--transition-normal);
+        margin-bottom: 2rem;
+        overflow: hidden;
+        background: var(--bg-primary);
+    }
+
+    .event-card:hover {
+        transform: translateY(-5px);
+        box-shadow: var(--shadow-xl);
+    }
+
+    .event-header {
+        background: var(--gradient-primary);
+        color: white;
+        padding: 1.5rem;
+        text-align: center;
+    }
+
+    .event-date {
+        font-size: 1.1rem;
+        opacity: 0.9;
+        margin-bottom: 0.5rem;
+        font-weight: 500;
+    }
+
+    .event-title {
+        font-size: 1.5rem;
+        font-weight: 700;
+        margin-bottom: 0.5rem;
+        text-shadow: var(--shadow-sm);
+    }
+
+    .event-location {
+        font-size: 1rem;
+        opacity: 0.8;
+        font-weight: 500;
+    }
+
+    .event-body {
+        padding: 1.5rem;
+        background: var(--bg-primary);
+    }
+
+    .event-description {
+        color: var(--text-primary);
+        line-height: 1.6;
+        margin-bottom: 1rem;
+        font-size: 0.95rem;
+    }
+
+    .event-meta {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 1rem;
+        margin-bottom: 1rem;
+        padding: 1rem;
+        background: var(--bg-secondary);
+        border-radius: var(--radius-md);
+    }
+
+    .event-meta-item {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        color: var(--text-secondary);
+        font-size: 0.9rem;
+        font-weight: 500;
+    }
+
+    .event-meta-item i {
+        color: var(--primary-color);
+        width: 16px;
+        font-size: 1rem;
+    }
+
+    .event-actions {
+        display: flex;
+        gap: 0.75rem;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .btn-event {
+        border-radius: var(--radius-xl);
+        padding: 0.75rem 1.5rem;
+        font-weight: 600;
+        transition: var(--transition-normal);
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        min-width: 120px;
+        justify-content: center;
+    }
+
+    .btn-event:hover {
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-lg);
+        text-decoration: none;
+    }
+
+    .btn-event.primary {
+        background: var(--gradient-primary);
+        border: none;
+        color: white;
+    }
+
+    .btn-event.secondary {
+        background: var(--bg-secondary);
+        border: 2px solid var(--primary-color);
+        color: var(--primary-color);
+    }
+
+    .btn-event.outline {
+        background: transparent;
+        border: 2px solid var(--secondary-color);
+        color: var(--secondary-color);
+    }
+
+    .section-header {
+        text-align: center;
+        margin-bottom: 3rem;
+        padding: 2rem 0;
+    }
+
+    .section-title {
+        background: var(--gradient-primary);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        font-size: 2.5rem;
+        font-weight: 700;
+        margin-bottom: 1rem;
+        text-shadow: none;
+    }
+
+    .section-subtitle {
+        color: var(--text-secondary);
+        font-size: 1.1rem;
+        max-width: 600px;
+        margin: 0 auto;
+        line-height: 1.6;
+    }
+
+    .no-events {
+        text-align: center;
+        padding: 4rem 2rem;
+        color: var(--text-secondary);
+        background: var(--bg-secondary);
+        border-radius: var(--radius-lg);
+        margin: 2rem 0;
+    }
+
+    .no-events i {
+        font-size: 4rem;
+        color: var(--text-light);
+        margin-bottom: 1rem;
+        opacity: 0.6;
+    }
+
+    .no-events h3 {
+        color: var(--text-primary);
+        margin-bottom: 1rem;
+        font-weight: 600;
+    }
+
+    .filter-tabs {
+        display: flex;
+        justify-content: center;
+        margin-bottom: 3rem;
+        border-bottom: 2px solid var(--bg-secondary);
+        background: var(--bg-primary);
+        border-radius: var(--radius-lg);
+        padding: 0.5rem;
+        box-shadow: var(--shadow-sm);
+    }
+
+    .filter-tab {
+        padding: 1rem 2rem;
+        border: none;
+        background: none;
+        color: var(--text-secondary);
+        font-weight: 600;
+        cursor: pointer;
+        transition: var(--transition-normal);
+        border-radius: var(--radius-md);
+        margin: 0 0.25rem;
+        position: relative;
+    }
+
+    .filter-tab.active {
+        color: var(--primary-color);
+        background: var(--bg-secondary);
+        box-shadow: var(--shadow-sm);
+    }
+
+    .filter-tab:hover {
+        color: var(--primary-color);
+        background: var(--bg-secondary);
+    }
+
+    .filter-tab i {
+        margin-right: 0.5rem;
+        font-size: 1rem;
+    }
+
+    .page-header {
+        background: var(--gradient-hero);
+        padding: 4rem 0;
+        margin-bottom: 2rem;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .page-header::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="rgba(255,255,255,0.1)"/><circle cx="75" cy="75" r="1" fill="rgba(255,255,255,0.1)"/><circle cx="50" cy="10" r="0.5" fill="rgba(255,255,255,0.0.1)"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+        opacity: 0.3;
+    }
+
+    .page-header .container {
+        position: relative;
+        z-index: 1;
+    }
+
+    .text-gradient {
+        background: linear-gradient(135deg, #ffffff 0%, #e0e7ff 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+
+    @media (max-width: 768px) {
+        .event-meta {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+        
+        .event-actions {
+            justify-content: center;
+        }
+        
+        .filter-tabs {
+            flex-wrap: wrap;
+            padding: 0.25rem;
+        }
+        
+        .filter-tab {
+            padding: 0.75rem 1rem;
+            font-size: 0.9rem;
+            margin: 0.25rem;
+        }
+
+        .section-title {
+            font-size: 2rem;
+        }
+
+        .page-header {
+            padding: 2rem 0;
+        }
+    }
+
+    @media (max-width: 576px) {
+        .event-card {
+            margin-bottom: 1.5rem;
+        }
+
+        .event-header {
+            padding: 1rem;
+        }
+
+        .event-body {
+            padding: 1rem;
+        }
+
+        .btn-event {
+            min-width: 100px;
+            padding: 0.5rem 1rem;
+            font-size: 0.9rem;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+<section class="page-header">
+    <div class="container">
+        <div class="row">
+            <div class="col-12 text-center">
+                <h1 class="display-4 fw-bold text-gradient mb-3">กิจกรรมทั้งหมด</h1>
+                <p class="lead text-white-50">ค้นพบกิจกรรมที่น่าสนใจและเข้าร่วมกับชุมชนไทย</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Events Section -->
+<section class="container py-5">
+    <!-- Filter Tabs -->
+    <div class="filter-tabs">
+        <button class="filter-tab active" onclick="showSection('upcoming')">
+            <i class="fas fa-calendar me-2"></i>กิจกรรมที่จะถึง
+        </button>
+        <button class="filter-tab" onclick="showSection('past')">
+            <i class="fas fa-history me-2"></i>กิจกรรมที่ผ่านมา
+        </button>
+    </div>
+
+    <!-- Upcoming Events -->
+    <div id="upcoming-section">
+        <div class="section-header">
+            <h2 class="section-title">กิจกรรมที่จะถึง</h2>
+            <p class="section-subtitle">กิจกรรมใหม่ที่น่าสนใจที่กำลังจะมาถึง</p>
+        </div>
+
+        {% if upcoming_events %}
+            <div class="row">
+                {% for event in upcoming_events %}
+                <div class="col-lg-6 col-xl-4">
+                    <div class="card event-card">
+                        <div class="event-header">
+                            <div class="event-date">
+                                <i class="fas fa-calendar me-2"></i>
+                                {{ event.start_date.strftime('%d/%m/%Y %H:%M') if event.start_date else 'TBA' }}
+                            </div>
+                            <h3 class="event-title">{{ event.title }}</h3>
+                            {% if event.location %}
+                            <div class="event-location">
+                                <i class="fas fa-map-marker-alt me-2"></i>
+                                {{ event.location }}
+                            </div>
+                            {% endif %}
+                        </div>
+                        <div class="event-body">
+                            <p class="event-description">
+                                {{ event.description[:150] }}{% if event.description|length > 150 %}...{% endif %}
+                            </p>
+                            
+                            <div class="event-meta">
+                                {% if event.end_date %}
+                                <div class="event-meta-item">
+                                    <i class="fas fa-clock"></i>
+                                    <span>สิ้นสุด: {{ event.end_date.strftime('%d/%m/%Y %H:%M') }}</span>
+                                </div>
+                                {% endif %}
+                                {% if event.max_participants %}
+                                <div class="event-meta-item">
+                                    <i class="fas fa-users"></i>
+                                    <span>จำกัด {{ event.max_participants }} คน</span>
+                                </div>
+                                {% endif %}
+                            </div>
+
+                            <div class="event-actions">
+                                <a href="{{ url_for('event_detail', event_id=event.id) }}" class="btn btn-event primary">
+                                    <i class="fas fa-info-circle"></i>รายละเอียด
+                                </a>
+                                {% if event.registration_required %}
+                                <a href="#" class="btn btn-event outline">
+                                    <i class="fas fa-sign-in-alt"></i>ลงทะเบียน
+                                </a>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="no-events">
+                <i class="fas fa-calendar-times"></i>
+                <h3>ยังไม่มีกิจกรรมที่จะถึง</h3>
+                <p>กิจกรรมใหม่กำลังจะมาเร็ว ๆ นี้ ติดตามข่าวสารได้เลย!</p>
+            </div>
+        {% endif %}
+    </div>
+
+    <!-- Past Events -->
+    <div id="past-section" style="display: none;">
+        <div class="section-header">
+            <h2 class="section-title">กิจกรรมที่ผ่านมา</h2>
+            <p class="section-subtitle">กิจกรรมที่จัดไปแล้วในอดีต</p>
+        </div>
+
+        {% if past_events %}
+            <div class="row">
+                {% for event in past_events %}
+                <div class="col-lg-6 col-xl-4">
+                    <div class="card event-card">
+                        <div class="event-header" style="background: linear-gradient(135deg, #6c757d, #495057);">
+                            <div class="event-date">
+                                <i class="fas fa-calendar me-2"></i>
+                                {{ event.start_date.strftime('%d/%m/%Y %H:%M') if event.start_date else 'TBA' }}
+                            </div>
+                            <h3 class="event-title">{{ event.title }}</h3>
+                            {% if event.location %}
+                            <div class="event-location">
+                                <i class="fas fa-map-marker-alt me-2"></i>
+                                {{ event.location }}
+                            </div>
+                            {% endif %}
+                        </div>
+                        <div class="event-body">
+                            <p class="event-description">
+                                {{ event.description[:150] }}{% if event.description|length > 150 %}...{% endif %}
+                            </p>
+                            
+                            <div class="event-meta">
+                                {% if event.end_date %}
+                                <div class="event-meta-item">
+                                    <i class="fas fa-clock"></i>
+                                    <span>สิ้นสุด: {{ event.end_date.strftime('%d/%m/%Y %H:%M') }}</span>
+                                </div>
+                                {% endif %}
+                                {% if event.max_participants %}
+                                <div class="event-meta-item">
+                                    <i class="fas fa-users"></i>
+                                    <span>จำกัด {{ event.max_participants }} คน</span>
+                                </div>
+                                {% endif %}
+                            </div>
+
+                            <div class="event-actions">
+                                <a href="{{ url_for('event_detail', event_id=event.id) }}" class="btn btn-event secondary">
+                                    <i class="fas fa-info-circle"></i>รายละเอียด
+                                </a>
+                                <a href="#" class="btn btn-event outline">
+                                    <i class="fas fa-images"></i>ดูภาพ
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="no-events">
+                <i class="fas fa-calendar-times"></i>
+                <h3>ยังไม่มีกิจกรรมที่ผ่านมา</h3>
+                <p>กิจกรรมแรกกำลังจะมาเร็ว ๆ นี้ ติดตามข่าวสารได้เลย!</p>
+            </div>
+        {% endif %}
+    </div>
+</section>
+
+<script>
+function showSection(section) {
+    // Hide all sections
+    document.getElementById('upcoming-section').style.display = 'none';
+    document.getElementById('past-section').style.display = 'none';
+    
+    // Remove active class from all tabs
+    document.querySelectorAll('.filter-tab').forEach(tab => {
+        tab.classList.remove('active');
+    });
+    
+    // Show selected section
+    if (section === 'upcoming') {
+        document.getElementById('upcoming-section').style.display = 'block';
+        document.querySelector('.filter-tab:first-child').classList.add('active');
+    } else {
+        document.getElementById('past-section').style.display = 'block';
+        document.querySelector('.filter-tab:last-child').classList.add('active');
+    }
+}
+</script>
+{% endblock %}

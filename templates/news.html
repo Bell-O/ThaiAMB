@@ -1,0 +1,763 @@
+{% extends 'base.html' %}
+
+{% block title %}ข่าว & กิจกรรม — Thai Ambassadors{% endblock %}
+
+{% block head %}
+<meta name="description" content="รวมข่าวและกิจกรรมของทีมทูตไทย ติดตามอัปเดตและเข้าร่วมได้ที่นี่">
+{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+<section class="page-header">
+    <div class="container">
+        <div class="row">
+            <div class="col-12 text-center">
+                <h1 class="page-title" data-aos="fade-up">ข่าว & กิจกรรม</h1>
+                <p class="page-subtitle" data-aos="fade-up" data-aos-delay="100">อัปเดตล่าสุดจากทีมทูตไทย</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Latest Updates Section -->
+<section class="container py-5">
+    <div class="section-header" data-aos="fade-up">
+        <h2 class="section-title">อัปเดตล่าสุด</h2>
+        <p>ที่นี่คือศูนย์รวมข่าวและกิจกรรมฝั่งไทย — ทั้งกิจกรรมที่กำลังจะจัดและสรุปกิจกรรมที่ผ่านมา</p>
+    </div>
+    
+    <!-- News Posts -->
+    <div class="row">
+        {% if posts.items %}
+            {% for post in posts.items %}
+            <div class="col-lg-4 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="{{ loop.index * 100 }}">
+                <div class="news-card">
+                    {% if post.image_url %}
+                    <div class="news-image-wrapper">
+                        <img src="{{ post.image_url }}" class="news-image" alt="{{ post.title }}">
+                        <div class="news-overlay">
+                            <div class="news-type-badge news-type-{{ post.post_type }}">{{ post.post_type|title }}</div>
+                        </div>
+                    </div>
+                    {% endif %}
+                    <div class="news-content">
+                        <div class="news-meta">
+                            <span class="news-date">
+                                <i class="fas fa-calendar me-1"></i>
+                                {{ post.date_created.strftime('%d %B %Y') if post.date_created else 'ไม่ระบุวันที่' }}
+                            </span>
+                            <span class="news-type news-type-{{ post.post_type }}">{{ post.post_type|title }}</span>
+                        </div>
+                        <h5 class="news-title">{{ post.title }}</h5>
+                        <p class="news-excerpt">{{ post.content[:150] }}{% if post.content|length > 150 %}...{% endif %}</p>
+                        <a href="{{ url_for('post_detail', post_id=post.id) }}" class="news-link">
+                            อ่านเพิ่มเติม <i class="fas fa-arrow-right ms-1"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        {% else %}
+            <div class="col-12 text-center" data-aos="fade-up">
+                <div class="empty-state">
+                    <i class="fas fa-newspaper fa-3x text-muted mb-3"></i>
+                    <h5 class="text-muted">ยังไม่มีข่าวสาร</h5>
+                    <p class="text-muted">กลับมาดูใหม่เร็ว ๆ นี้!</p>
+                </div>
+            </div>
+        {% endif %}
+    </div>
+    
+    <!-- Pagination -->
+    {% if posts.pages > 1 %}
+    <div class="pagination-wrapper" data-aos="fade-up">
+        <nav aria-label="Page navigation">
+            <ul class="pagination justify-content-center">
+                {% if posts.has_prev %}
+                <li class="page-item">
+                    <a class="page-link" href="{{ url_for('news', page=posts.prev_num) }}">ก่อนหน้า</a>
+                </li>
+                {% endif %}
+                
+                {% for page_num in posts.iter_pages() %}
+                    {% if page_num %}
+                        {% if page_num != posts.page %}
+                        <li class="page-item">
+                            <a class="page-link" href="{{ url_for('news', page=page_num) }}">{{ page_num }}</a>
+                        </li>
+                        {% else %}
+                        <li class="page-item active">
+                            <span class="page-link">{{ page_num }}</span>
+                        </li>
+                        {% endif %}
+                    {% else %}
+                    <li class="page-item disabled">
+                        <span class="page-link">...</span>
+                    </li>
+                    {% endif %}
+                {% endfor %}
+                
+                {% if posts.has_next %}
+                <li class="page-item">
+                    <a class="page-link" href="{{ url_for('news', page=posts.next_num) }}">ถัดไป</a>
+                </li>
+                {% endif %}
+            </ul>
+        </nav>
+    </div>
+    {% endif %}
+</section>
+
+<!-- Upcoming Events Section -->
+<section class="bg-light py-5">
+    <div class="container">
+        <div class="section-header" data-aos="fade-up">
+            <h2 class="section-title">กิจกรรมที่จะจัด (Upcoming Events)</h2>
+            <p>กิจกรรมที่กำลังจะมาถึง - อย่าพลาด!</p>
+        </div>
+        
+        <div class="row">
+            <div class="col-12" data-aos="fade-up">
+                <div class="events-timeline">
+                    <!-- Sample Event 1 -->
+                    <div class="timeline-item">
+                        <div class="timeline-marker">
+                            <i class="fas fa-calendar"></i>
+                        </div>
+                        <div class="timeline-content">
+                            <div class="event-card">
+                                <div class="event-header">
+                                    <h5 class="event-title">Fashion Show ประจำเดือน</h5>
+                                    <span class="event-badge">Fashion Show</span>
+                                </div>
+                                <div class="event-details">
+                                    <div class="event-detail">
+                                        <i class="fas fa-calendar text-primary"></i>
+                                        <span>15 มกราคม 2024 - 20:00 น.</span>
+                                    </div>
+                                    <div class="event-detail">
+                                        <i class="fas fa-map-marker-alt text-primary"></i>
+                                        <span>ห้อง Fashion Show - Hotel Hideaway</span>
+                                    </div>
+                                    <div class="event-detail">
+                                        <i class="fas fa-gift text-primary"></i>
+                                        <span>รางวัล: 100 Diamonds + Exclusive Items</span>
+                                    </div>
+                                </div>
+                                <div class="event-actions">
+                                    <a href="#" class="btn btn-primary btn-sm">
+                                        <i class="fas fa-info-circle me-1"></i>อ่านรายละเอียด
+                                    </a>
+                                    <a href="#" class="btn btn-outline-primary btn-sm">
+                                        <i class="fas fa-calendar me-1"></i>เพิ่มลงปฏิทิน
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Sample Event 2 -->
+                    <div class="timeline-item">
+                        <div class="timeline-marker">
+                            <i class="fas fa-gamepad"></i>
+                        </div>
+                        <div class="timeline-content">
+                            <div class="event-card">
+                                <div class="event-header">
+                                    <h5 class="event-title">Mini Game Competition</h5>
+                                    <span class="event-badge">Contest</span>
+                                </div>
+                                <div class="event-details">
+                                    <div class="event-detail">
+                                        <i class="fas fa-calendar text-primary"></i>
+                                        <span>22 มกราคม 2024 - 19:00 น.</span>
+                                    </div>
+                                    <div class="event-detail">
+                                        <i class="fas fa-map-marker-alt text-primary"></i>
+                                        <span>Discord Voice Channel</span>
+                                    </div>
+                                    <div class="event-detail">
+                                        <i class="fas fa-gift text-primary"></i>
+                                        <span>รางวัล: 50 Diamonds + Special Badge</span>
+                                    </div>
+                                </div>
+                                <div class="event-actions">
+                                    <a href="#" class="btn btn-primary btn-sm">
+                                        <i class="fas fa-info-circle me-1"></i>อ่านรายละเอียด
+                                    </a>
+                                    <a href="#" class="btn btn-outline-primary btn-sm">
+                                        <i class="fas fa-calendar me-1"></i>เพิ่มลงปฏิทิน
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="text-center mt-5" data-aos="fade-up">
+            <a href="{{ url_for('events') }}" class="btn btn-primary btn-lg">
+                <i class="fas fa-calendar me-2"></i>ดูกิจกรรมทั้งหมด
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Past Events Section -->
+<section class="container py-5">
+    <div class="section-header" data-aos="fade-up">
+        <h2 class="section-title">สรุปกิจกรรมที่ผ่านมา (Past Events)</h2>
+        <p>กิจกรรมที่ผ่านมาและผลการจัดงาน</p>
+    </div>
+    
+    <div class="row">
+        <!-- Sample Past Event 1 -->
+        <div class="col-lg-6 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="100">
+            <div class="past-event-card">
+                <div class="past-event-image">
+                    <div class="past-event-overlay">
+                        <span class="past-event-badge">เสร็จสิ้น</span>
+                    </div>
+                </div>
+                <div class="past-event-content">
+                    <h5 class="past-event-title">New Year Party 2024</h5>
+                    <p class="past-event-date">
+                        <i class="fas fa-calendar me-1"></i>
+                        1 มกราคม 2024
+                    </p>
+                    <p class="past-event-summary">งานปาร์ตี้ปีใหม่ที่เต็มไปด้วยความสนุก มีผู้เข้าร่วม 50+ คน และมีการแจกรางวัลมากมาย</p>
+                    <a href="#" class="btn btn-outline-primary btn-sm">
+                        <i class="fas fa-images me-1"></i>ดูรูปภาพ
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Sample Past Event 2 -->
+        <div class="col-lg-6 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="200">
+            <div class="past-event-card">
+                <div class="past-event-image">
+                    <div class="past-event-overlay">
+                        <span class="past-event-badge">เสร็จสิ้น</span>
+                    </div>
+                </div>
+                <div class="past-event-content">
+                    <h5 class="past-event-title">Christmas Fashion Show</h5>
+                    <p class="past-event-date">
+                        <i class="fas fa-calendar me-1"></i>
+                        25 ธันวาคม 2023
+                    </p>
+                    <p class="past-event-summary">แฟชั่นโชว์ธีมคริสต์มาสที่สวยงาม มีผู้เข้าร่วม 30+ คน และมีการโหวตชุดที่สวยที่สุด</p>
+                    <a href="#" class="btn btn-outline-primary btn-sm">
+                        <i class="fas fa-images me-1"></i>ดูรูปภาพ
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Voting Section -->
+<section class="bg-light py-5">
+    <div class="container">
+        <div class="section-header" data-aos="fade-up">
+            <h2 class="section-title">โหวต/มีส่วนร่วม</h2>
+            <p>บางกิจกรรมเปิดโหวต (เช่น แฟชั่นโชว์) — 1 ทีม/1 โหวต ห้ามโหวตทีมตัวเอง</p>
+        </div>
+        
+        <div class="row">
+            <div class="col-lg-8 mx-auto" data-aos="fade-up">
+                <div class="voting-card">
+                    <div class="voting-header">
+                        <i class="fas fa-poll fa-2x text-primary"></i>
+                        <h4>โหวตกิจกรรมที่คุณสนใจ</h4>
+                    </div>
+                    <div class="voting-content">
+                        <p>ร่วมโหวตกิจกรรมและธีมที่คุณอยากให้จัดในอนาคต</p>
+                        <div class="voting-rules">
+                            <h6>กฎการโหวต:</h6>
+                            <ul>
+                                <li>1 ทีม = 1 โหวต</li>
+                                <li>ห้ามโหวตทีมตัวเอง</li>
+                                <li>โหวตได้ทุกกิจกรรมที่เปิดให้โหวต</li>
+                            </ul>
+                        </div>
+                        <a href="https://www.facebook.com/profile.php?id=100090158242868" class="btn btn-primary btn-lg">
+                            <i class="fas fa-poll me-2"></i>ไปหน้าโหวต
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Disclaimer Section -->
+<section class="container py-4">
+    <div class="row">
+        <div class="col-12" data-aos="fade-up">
+            <div class="disclaimer-content">
+                <div class="alert alert-info border-0">
+                    <div class="d-flex align-items-center">
+                        <i class="fas fa-info-circle fa-2x me-3 text-info"></i>
+                        <div>
+                            <h6 class="alert-heading mb-1">หมายเหตุ</h6>
+                            <p class="mb-0">กิจกรรมบนเว็บไซต์นี้เป็นงานของชุมชนไทย และไม่ได้เป็นประกาศอย่างเป็นทางการจากทีมงานเกม</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<style>
+/* Page Header */
+.page-header {
+    background: linear-gradient(135deg, #0f0f23 0%, #1a1a2e 50%, #16213e 100%);
+    padding: 6rem 0 4rem;
+    color: white;
+    position: relative;
+    overflow: hidden;
+}
+
+.page-header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="rgba(255,255,255,0.1)"/><circle cx="75" cy="75" r="1" fill="rgba(255,255,255,0.1)"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+    opacity: 0.3;
+}
+
+.page-title {
+    font-size: 3.5rem;
+    font-weight: 800;
+    margin-bottom: 1rem;
+    position: relative;
+    z-index: 2;
+}
+
+.page-subtitle {
+    font-size: 1.25rem;
+    opacity: 0.9;
+    position: relative;
+    z-index: 2;
+}
+
+/* Section Titles */
+.section-title {
+    color: #1f2937;
+    margin-bottom: 2rem;
+    position: relative;
+    display: inline-block;
+}
+
+.section-title::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 4px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 2px;
+}
+
+/* News Cards */
+.news-card {
+    background: white;
+    border-radius: 1rem;
+    overflow: hidden;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    height: 100%;
+    border: 1px solid #e5e7eb;
+}
+
+.news-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+}
+
+.news-image-wrapper {
+    position: relative;
+    overflow: hidden;
+    height: 200px;
+}
+
+.news-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.news-card:hover .news-image {
+    transform: scale(1.05);
+}
+
+.news-overlay {
+    position: absolute;
+    top: 1rem;
+    left: 1rem;
+    z-index: 2;
+}
+
+.news-type-badge {
+    padding: 0.5rem 1rem;
+    border-radius: 0.5rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.news-type-news {
+    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+    color: white;
+}
+
+.news-type-activity {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    color: white;
+}
+
+.news-type-article {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+}
+
+.news-content {
+    padding: 1.5rem;
+}
+
+.news-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.news-date {
+    font-size: 0.875rem;
+    color: #6b7280;
+}
+
+.news-type {
+    padding: 0.25rem 0.75rem;
+    border-radius: 0.5rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+}
+
+.news-title {
+    color: #1f2937;
+    margin-bottom: 1rem;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.news-excerpt {
+    color: #6b7280;
+    margin-bottom: 1rem;
+    line-height: 1.6;
+}
+
+.news-link {
+    color: #6366f1;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.news-link:hover {
+    color: #4f46e5;
+}
+
+/* Events Timeline */
+.events-timeline {
+    position: relative;
+    padding-left: 2rem;
+}
+
+.events-timeline::before {
+    content: '';
+    position: absolute;
+    left: 1rem;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.timeline-item {
+    position: relative;
+    margin-bottom: 2rem;
+}
+
+.timeline-marker {
+    position: absolute;
+    left: -2rem;
+    top: 1rem;
+    width: 2rem;
+    height: 2rem;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 0.875rem;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.timeline-content {
+    margin-left: 1rem;
+}
+
+.event-card {
+    background: white;
+    border-radius: 1rem;
+    padding: 2rem;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    border: 1px solid #e5e7eb;
+}
+
+.event-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+
+.event-title {
+    color: #1f2937;
+    margin: 0;
+    font-weight: 600;
+}
+
+.event-badge {
+    background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 0.5rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.event-details {
+    margin-bottom: 1.5rem;
+}
+
+.event-detail {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+    color: #6b7280;
+}
+
+.event-detail i {
+    width: 16px;
+}
+
+.event-actions {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+
+/* Past Events */
+.past-event-card {
+    background: white;
+    border-radius: 1rem;
+    overflow: hidden;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    height: 100%;
+    border: 1px solid #e5e7eb;
+}
+
+.past-event-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+
+.past-event-image {
+    height: 150px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.past-event-image::before {
+    content: '📸';
+    font-size: 3rem;
+    opacity: 0.3;
+}
+
+.past-event-overlay {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+}
+
+.past-event-badge {
+    background: rgba(0, 0, 0, 0.7);
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 0.5rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.past-event-content {
+    padding: 1.5rem;
+}
+
+.past-event-title {
+    color: #1f2937;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+}
+
+.past-event-date {
+    color: #6b7280;
+    font-size: 0.875rem;
+    margin-bottom: 1rem;
+}
+
+.past-event-summary {
+    color: #4b5563;
+    margin-bottom: 1rem;
+    line-height: 1.6;
+}
+
+/* Voting Card */
+.voting-card {
+    background: white;
+    border-radius: 1.5rem;
+    padding: 3rem;
+    text-align: center;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    border: 1px solid #e5e7eb;
+}
+
+.voting-header {
+    margin-bottom: 2rem;
+}
+
+.voting-header h4 {
+    color: #1f2937;
+    margin-top: 1rem;
+}
+
+.voting-content p {
+    color: #6b7280;
+    margin-bottom: 2rem;
+}
+
+.voting-rules {
+    text-align: left;
+    background: #f9fafb;
+    padding: 1.5rem;
+    border-radius: 1rem;
+    margin-bottom: 2rem;
+}
+
+.voting-rules h6 {
+    color: #374151;
+    margin-bottom: 1rem;
+}
+
+.voting-rules ul {
+    list-style: none;
+    padding: 0;
+}
+
+.voting-rules li {
+    padding: 0.5rem 0;
+    color: #6b7280;
+    position: relative;
+    padding-left: 1.5rem;
+}
+
+.voting-rules li::before {
+    content: '•';
+    position: absolute;
+    left: 0;
+    color: #10b981;
+    font-weight: bold;
+}
+
+/* Pagination */
+.pagination-wrapper {
+    margin-top: 3rem;
+}
+
+.pagination .page-link {
+    color: #6366f1;
+    border-color: #e5e7eb;
+    padding: 0.75rem 1rem;
+    margin: 0 0.25rem;
+    border-radius: 0.5rem;
+}
+
+.pagination .page-link:hover {
+    background-color: #6366f1;
+    border-color: #6366f1;
+    color: white;
+}
+
+.pagination .page-item.active .page-link {
+    background-color: #6366f1;
+    border-color: #6366f1;
+}
+
+/* Disclaimer */
+.disclaimer-content .alert {
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .page-title {
+        font-size: 2.5rem;
+    }
+    
+    .events-timeline {
+        padding-left: 1.5rem;
+    }
+    
+    .timeline-marker {
+        left: -1.5rem;
+        width: 1.5rem;
+        height: 1.5rem;
+        font-size: 0.75rem;
+    }
+    
+    .timeline-content {
+        margin-left: 0.5rem;
+    }
+    
+    .event-actions {
+        flex-direction: column;
+    }
+    
+    .event-actions .btn {
+        width: 100%;
+    }
+}
+</style>
+{% endblock %}

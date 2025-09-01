@@ -1,0 +1,30 @@
+# Development Dependencies
+# Install with: pip install -r requirements-dev.txt
+
+# Testing
+pytest==7.4.0
+pytest-flask==1.2.0
+pytest-cov==4.1.0
+factory-boy==3.3.0
+
+# Code Quality
+flake8==6.0.0
+black==23.7.0
+isort==5.12.0
+mypy==1.5.1
+
+# Security
+bandit==1.7.5
+safety==2.3.5
+
+# Documentation
+sphinx==7.1.2
+sphinx-rtd-theme==1.3.0
+
+# Development Tools
+flask-debugtoolbar==0.13.1
+flask-migrate==4.0.5
+flask-cors==4.0.0
+
+# Monitoring
+flask-monitoring==3.1.1

@@ -1,0 +1,126 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ event.title }} - ThaiAMB{% endblock %}
+
+{% block content %}
+<!-- Event Detail Section -->
+<section class="event-detail py-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 mx-auto">
+                <div class="event-detail-card">
+                    <div class="event-header">
+                        <div class="event-meta">
+                            <span class="event-date">
+                                <i class="fas fa-calendar me-1"></i>
+                                {{ event.start_date.strftime('%d %B %Y %H:%M') if event.start_date else 'ไม่ระบุวันที่' }}
+                            </span>
+                            <span class="event-type badge bg-primary">{{ event.event_type|title }}</span>
+                        </div>
+                        <h1 class="event-title">{{ event.title }}</h1>
+                    </div>
+                    
+                    <div class="event-content">
+                        <div class="event-description">
+                            {{ event.description|safe }}
+                        </div>
+                        
+                        <div class="event-details">
+                            <div class="detail-item">
+                                <i class="fas fa-map-marker-alt text-primary me-2"></i>
+                                <strong>สถานที่:</strong> {{ event.location or 'TBD' }}
+                            </div>
+                            
+                            {% if event.max_participants %}
+                            <div class="detail-item">
+                                <i class="fas fa-users text-primary me-2"></i>
+                                <strong>จำนวนผู้เข้าร่วม:</strong> {{ event.current_participants or 0 }}/{{ event.max_participants }}
+                            </div>
+                            {% endif %}
+                            
+                            {% if event.registration_required %}
+                            <div class="detail-item">
+                                <i class="fas fa-clipboard-list text-primary me-2"></i>
+                                <strong>การลงทะเบียน:</strong> จำเป็นต้องลงทะเบียน
+                            </div>
+                            {% endif %}
+                            
+                            {% if event.discord_link %}
+                            <div class="detail-item">
+                                <i class="fab fa-discord text-primary me-2"></i>
+                                <strong>Discord:</strong> <a href="{{ event.discord_link }}" target="_blank">เข้าร่วมเซิร์ฟเวอร์</a>
+                            </div>
+                            {% endif %}
+                            
+                            {% if event.instagram_link %}
+                            <div class="detail-item">
+                                <i class="fab fa-instagram text-primary me-2"></i>
+                                <strong>Instagram:</strong> <a href="{{ event.instagram_link }}" target="_blank">ติดตามเรา</a>
+                            </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                    
+                    <div class="event-footer">
+                        <div class="event-actions">
+                            <a href="{{ url_for('events') }}" class="btn btn-outline-primary">
+                                <i class="fas fa-arrow-left me-2"></i>กลับไปหน้ากิจกรรม
+                            </a>
+                            {% if event.registration_required %}
+                            <button class="btn btn-primary" onclick="registerEvent()">
+                                <i class="fas fa-user-plus me-2"></i>ลงทะเบียน
+                            </button>
+                            {% endif %}
+                            <button class="btn btn-outline-secondary" onclick="shareEvent()">
+                                <i class="fas fa-share me-2"></i>แชร์
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Related Events Section -->
+<section class="related-events py-5 bg-light">
+    <div class="container">
+        <h3 class="section-title text-center mb-5">กิจกรรมที่เกี่ยวข้อง</h3>
+        <div class="row">
+            <!-- This would be populated with related events -->
+            <div class="col-md-4 mb-4">
+                <div class="related-event-card">
+                    <div class="related-event-content">
+                        <h5>กิจกรรมอื่นๆ</h5>
+                        <p>กิจกรรมที่น่าสนใจอื่นๆ</p>
+                        <a href="{{ url_for('events') }}" class="btn btn-primary btn-sm">ดูทั้งหมด</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+function registerEvent() {
+    alert('ฟีเจอร์การลงทะเบียนจะเปิดใช้งานเร็วๆ นี้!');
+}
+
+function shareEvent() {
+    if (navigator.share) {
+        navigator.share({
+            title: '{{ event.title }}',
+            text: '{{ event.description[:100] }}...',
+            url: window.location.href
+        });
+    } else {
+        // Fallback: copy to clipboard
+        navigator.clipboard.writeText(window.location.href).then(function() {
+            alert('ลิงก์ถูกคัดลอกแล้ว!');
+        });
+    }
+}
+</script>
+{% endblock %}

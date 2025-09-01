@@ -1,0 +1,517 @@
+{% extends 'base.html' %}
+
+{% block title %}Admin Dashboard - Thai Ambassadors{% endblock %}
+
+{% block content %}
+<div class="admin-dashboard">
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Sidebar -->
+            <div class="col-md-3 col-lg-2 admin-sidebar">
+                <div class="sidebar-header">
+                    <h5>Admin Panel</h5>
+                    <small>Thai Ambassadors</small>
+                </div>
+                
+                <nav class="sidebar-nav">
+                    <a href="{{ url_for('admin_dashboard') }}" class="nav-item active">
+                        <i class="fas fa-tachometer-alt"></i>
+                        <span>Dashboard</span>
+                    </a>
+                    <a href="{{ url_for('admin_posts') }}" class="nav-item">
+                        <i class="fas fa-newspaper"></i>
+                        <span>Posts</span>
+                    </a>
+                    <a href="{{ url_for('admin_events') }}" class="nav-item">
+                        <i class="fas fa-calendar-alt"></i>
+                        <span>Events</span>
+                    </a>
+                    <a href="{{ url_for('admin_ambassadors') }}" class="nav-item">
+                        <i class="fas fa-users"></i>
+                        <span>Ambassadors</span>
+                    </a>
+                    <a href="{{ url_for('admin_messages') }}" class="nav-item">
+                        <i class="fas fa-envelope"></i>
+                        <span>Messages</span>
+                        {% if stats.unread_messages > 0 %}
+                        <span class="badge bg-danger">{{ stats.unread_messages }}</span>
+                        {% endif %}
+                    </a>
+                    <a href="{{ url_for('admin_users') }}" class="nav-item">
+                        <i class="fas fa-user-cog"></i>
+                        <span>Users</span>
+                    </a>
+                    <a href="{{ url_for('admin_profile') }}" class="nav-item">
+                        <i class="fas fa-user"></i>
+                        <span>Profile</span>
+                    </a>
+                    <a href="{{ url_for('admin_logout') }}" class="nav-item logout">
+                        <i class="fas fa-sign-out-alt"></i>
+                        <span>Logout</span>
+                    </a>
+                </nav>
+            </div>
+            
+            <!-- Main Content -->
+            <div class="col-md-9 col-lg-10 admin-main">
+                <div class="admin-header">
+                    <h1 class="admin-title">Dashboard</h1>
+                    <p class="admin-subtitle">ภาพรวมของระบบ Thai Ambassadors</p>
+                </div>
+                
+                <!-- Stats Cards -->
+                <div class="row mb-4">
+                    <div class="col-lg-3 col-md-6 mb-3">
+                        <div class="stat-card">
+                            <div class="stat-icon posts">
+                                <i class="fas fa-newspaper"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3 class="stat-number">{{ stats.posts }}</h3>
+                                <p class="stat-label">Posts</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-lg-3 col-md-6 mb-3">
+                        <div class="stat-card">
+                            <div class="stat-icon events">
+                                <i class="fas fa-calendar-alt"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3 class="stat-number">{{ stats.events }}</h3>
+                                <p class="stat-label">Events</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-lg-3 col-md-6 mb-3">
+                        <div class="stat-card">
+                            <div class="stat-icon ambassadors">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3 class="stat-number">{{ stats.ambassadors }}</h3>
+                                <p class="stat-label">Ambassadors</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-lg-3 col-md-6 mb-3">
+                        <div class="stat-card">
+                            <div class="stat-icon messages">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3 class="stat-number">{{ stats.messages }}</h3>
+                                <p class="stat-label">Messages</p>
+                                {% if stats.unread_messages > 0 %}
+                                <span class="unread-badge">{{ stats.unread_messages }} unread</span>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Recent Activity -->
+                <div class="row">
+                    <!-- Recent Posts -->
+                    <div class="col-lg-6 mb-4">
+                        <div class="activity-card">
+                            <div class="card-header">
+                                <h5 class="card-title">
+                                    <i class="fas fa-newspaper me-2"></i>Recent Posts
+                                </h5>
+                                <a href="{{ url_for('admin_posts') }}" class="btn btn-sm btn-outline-primary">View All</a>
+                            </div>
+                            <div class="card-body">
+                                {% if recent_posts %}
+                                    {% for post in recent_posts %}
+                                    <div class="activity-item">
+                                        <div class="activity-content">
+                                            <h6 class="activity-title">{{ post.title }}</h6>
+                                            <p class="activity-meta">
+                                                <span class="activity-type">{{ post.post_type|title }}</span>
+                                                <span class="activity-date">{{ post.date_created.strftime('%d %b %Y') if post.date_created else 'N/A' }}</span>
+                                            </p>
+                                        </div>
+                                        <div class="activity-actions">
+                                            <a href="{{ url_for('admin_edit_post', id=post.id) }}" class="btn btn-sm btn-outline-primary">Edit</a>
+                                        </div>
+                                    </div>
+                                    {% endfor %}
+                                {% else %}
+                                    <div class="empty-state">
+                                        <i class="fas fa-newspaper fa-2x text-muted mb-2"></i>
+                                        <p class="text-muted">No posts yet</p>
+                                    </div>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Recent Events -->
+                    <div class="col-lg-6 mb-4">
+                        <div class="activity-card">
+                            <div class="card-header">
+                                <h5 class="card-title">
+                                    <i class="fas fa-calendar-alt me-2"></i>Recent Events
+                                </h5>
+                                <a href="{{ url_for('admin_events') }}" class="btn btn-sm btn-outline-primary">View All</a>
+                            </div>
+                            <div class="card-body">
+                                {% if recent_events %}
+                                    {% for event in recent_events %}
+                                    <div class="activity-item">
+                                        <div class="activity-content">
+                                            <h6 class="activity-title">{{ event.title }}</h6>
+                                            <p class="activity-meta">
+                                                <span class="activity-type">{{ event.event_type|title }}</span>
+                                                <span class="activity-date">{{ event.start_date.strftime('%d %b %Y') if event.start_date else 'N/A' }}</span>
+                                            </p>
+                                        </div>
+                                        <div class="activity-actions">
+                                            <a href="{{ url_for('admin_edit_event', id=event.id) }}" class="btn btn-sm btn-outline-primary">Edit</a>
+                                        </div>
+                                    </div>
+                                    {% endfor %}
+                                {% else %}
+                                    <div class="empty-state">
+                                        <i class="fas fa-calendar-alt fa-2x text-muted mb-2"></i>
+                                        <p class="text-muted">No events yet</p>
+                                    </div>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Recent Messages -->
+                <div class="row">
+                    <div class="col-12">
+                        <div class="activity-card">
+                            <div class="card-header">
+                                <h5 class="card-title">
+                                    <i class="fas fa-envelope me-2"></i>Recent Messages
+                                </h5>
+                                <a href="{{ url_for('admin_messages') }}" class="btn btn-sm btn-outline-primary">View All</a>
+                            </div>
+                            <div class="card-body">
+                                {% if recent_messages %}
+                                    {% for message in recent_messages %}
+                                    <div class="activity-item">
+                                        <div class="activity-content">
+                                            <h6 class="activity-title">{{ message.subject }}</h6>
+                                            <p class="activity-meta">
+                                                <span class="activity-sender">{{ message.name }} ({{ message.email }})</span>
+                                                <span class="activity-date">{{ message.date_created.strftime('%d %b %Y %H:%M') if message.date_created else 'N/A' }}</span>
+                                                {% if not message.is_read %}
+                                                <span class="badge bg-warning">Unread</span>
+                                                {% endif %}
+                                            </p>
+                                        </div>
+                                        <div class="activity-actions">
+                                            <a href="{{ url_for('admin_mark_message_read', id=message.id) }}" class="btn btn-sm btn-outline-success">Mark Read</a>
+                                        </div>
+                                    </div>
+                                    {% endfor %}
+                                {% else %}
+                                    <div class="empty-state">
+                                        <i class="fas fa-envelope fa-2x text-muted mb-2"></i>
+                                        <p class="text-muted">No messages yet</p>
+                                    </div>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<style>
+.admin-dashboard {
+    min-height: 100vh;
+    background: #f8fafc;
+    padding-top: 2rem;
+}
+
+/* Sidebar */
+.admin-sidebar {
+    background: white;
+    min-height: 100vh;
+    box-shadow: 2px 0 4px rgba(0, 0, 0, 0.1);
+    padding: 0;
+}
+
+.sidebar-header {
+    padding: 2rem 1.5rem;
+    border-bottom: 1px solid #e5e7eb;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+}
+
+.sidebar-header h5 {
+    margin: 0;
+    font-weight: 600;
+}
+
+.sidebar-header small {
+    opacity: 0.8;
+}
+
+.sidebar-nav {
+    padding: 1rem 0;
+}
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1rem 1.5rem;
+    color: #6b7280;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    border-left: 3px solid transparent;
+    position: relative;
+}
+
+.nav-item:hover {
+    background: #f9fafb;
+    color: #374151;
+}
+
+.nav-item.active {
+    background: #eff6ff;
+    color: #1d4ed8;
+    border-left-color: #1d4ed8;
+}
+
+.nav-item.logout {
+    color: #dc2626;
+    margin-top: 1rem;
+    border-top: 1px solid #e5e7eb;
+    padding-top: 1.5rem;
+}
+
+.nav-item.logout:hover {
+    background: #fef2f2;
+    color: #dc2626;
+}
+
+.nav-item .badge {
+    margin-left: auto;
+}
+
+/* Main Content */
+.admin-main {
+    padding: 2rem;
+}
+
+.admin-header {
+    margin-bottom: 2rem;
+}
+
+.admin-title {
+    color: #1f2937;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+}
+
+.admin-subtitle {
+    color: #6b7280;
+    margin: 0;
+}
+
+/* Stats Cards */
+.stat-card {
+    background: white;
+    border-radius: 1rem;
+    padding: 1.5rem;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    border: 1px solid #e5e7eb;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    transition: all 0.3s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+
+.stat-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 0.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    color: white;
+}
+
+.stat-icon.posts {
+    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+}
+
+.stat-icon.events {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+}
+
+.stat-icon.ambassadors {
+    background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+}
+
+.stat-icon.messages {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.stat-content {
+    flex: 1;
+}
+
+.stat-number {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #1f2937;
+    margin: 0;
+    line-height: 1;
+}
+
+.stat-label {
+    color: #6b7280;
+    margin: 0;
+    font-size: 0.875rem;
+}
+
+.unread-badge {
+    background: #fef3c7;
+    color: #92400e;
+    padding: 0.25rem 0.5rem;
+    border-radius: 0.25rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+}
+
+/* Activity Cards */
+.activity-card {
+    background: white;
+    border-radius: 1rem;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    border: 1px solid #e5e7eb;
+    overflow: hidden;
+}
+
+.activity-card .card-header {
+    background: #f9fafb;
+    border-bottom: 1px solid #e5e7eb;
+    padding: 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.activity-card .card-title {
+    margin: 0;
+    color: #1f2937;
+    font-weight: 600;
+}
+
+.activity-card .card-body {
+    padding: 1.5rem;
+}
+
+.activity-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 0;
+    border-bottom: 1px solid #f3f4f6;
+}
+
+.activity-item:last-child {
+    border-bottom: none;
+}
+
+.activity-content {
+    flex: 1;
+}
+
+.activity-title {
+    color: #1f2937;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+}
+
+.activity-meta {
+    color: #6b7280;
+    font-size: 0.875rem;
+    margin: 0;
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.activity-type {
+    background: #eff6ff;
+    color: #1d4ed8;
+    padding: 0.25rem 0.5rem;
+    border-radius: 0.25rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+}
+
+.activity-date {
+    color: #9ca3af;
+}
+
+.activity-sender {
+    color: #374151;
+    font-weight: 500;
+}
+
+.activity-actions {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 2rem;
+    color: #9ca3af;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .admin-sidebar {
+        min-height: auto;
+        margin-bottom: 2rem;
+    }
+    
+    .admin-main {
+        padding: 1rem;
+    }
+    
+    .stat-card {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .activity-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+    }
+    
+    .activity-actions {
+        width: 100%;
+        justify-content: flex-end;
+    }
+}
+</style>
+{% endblock %}
